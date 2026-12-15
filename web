@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Student portfolio</title>
+<meta name="claude:search" content="A clean, academic-style personal portfolio for a first-year B.Tech CSE student, with placeholders to fill in. It has an introduction with a photo, news, projects, a skills list, education, a footer with the copyright, round icon links for email, LinkedIn, GitHub and X, and a GitHub Pages credit, plus sections that appear once there is something to list. It has light and dark modes.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,600&display=swap" rel="stylesheet">
+<style>
+/* Layout: one reading column; name and bio with photo at right; dated news; thumbnail-left project list */
+:root{color-scheme:light;--bg:#fff;--fg:#1a1d24;--muted:#5d6472;--line:#e4e6ec;--soft:#f3f4f8;--accent:#2545b5;
+--serif:"Newsreader",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#15171c;--fg:#e8e9ee;--muted:#a2a8b6;--line:#2c303a;--soft:#1e2128;--accent:#9db2ff}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#15171c;--fg:#e8e9ee;--muted:#a2a8b6;--line:#2c303a;--soft:#1e2128;--accent:#9db2ff}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 var(--sans)}
+.wrap{max-width:860px;margin:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:0 40px}
+a{color:var(--accent);text-decoration:none;text-underline-offset:3px}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px 22px;padding-block:16px;border-bottom:1px solid var(--line);font-size:14px}
+nav a{color:var(--fg)}
+button{font:500 13px var(--sans);color:var(--fg);background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:4px 10px;cursor:pointer}
+header{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:40px;padding-block:48px 16px;align-items:start}
+h1{font:300 clamp(2.4rem,7vw,3.4rem)/1.1 var(--serif);margin:0 0 6px;overflow-wrap:anywhere}
+h1 b{font-weight:600}
+.role{color:var(--muted);margin:0 0 20px}
+#bio p{margin:0 0 14px}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-weight:500;font-size:15px}
+.icon{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--fg)}
+.icon svg{width:19px;height:19px}
+a.icon:hover{color:var(--accent);border-color:var(--accent);text-decoration:none}
+.icon.off{color:var(--muted);opacity:.5}
+.links>span:not(.icon){margin-left:8px}
+.photo{width:220px;aspect-ratio:4/5;background:var(--soft);border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;font:300 3.5rem var(--serif);color:var(--muted);overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+section{padding-top:36px}
+h2{font:400 1.75rem var(--serif);margin:0 0 14px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.item{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;padding-block:14px}
+.thumb{aspect-ratio:3/2;background:var(--soft);border-radius:4px;display:grid;place-items:center;font:300 2rem var(--serif);color:var(--accent);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.item h3{margin:0;font:600 1.15rem/1.4 var(--serif)}
+.item p{margin:2px 0}
+.meta{color:var(--muted);font-size:14px}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;padding-block:6px}
+.row time,.row .lab{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:14px;line-height:1.5;padding:2px 11px;border:1px solid var(--line);border-radius:999px;background:var(--soft)}
+footer{margin-top:48px}
+.links{color:var(--fg);justify-content:center}
+.bottom{padding-top:16px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px 16px;color:var(--muted);font-size:13px}
+.host{text-align:right}
+@media (max-width:640px){
+header{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:28px}
+.photo{width:150px;order:-1}
+nav{justify-content:flex-start}
+.item,.row{grid-template-columns:minmax(0,1fr);gap:8px}
+.row{gap:0}
+.thumb{max-width:220px}
+.bottom{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+.host{text-align:center}
+}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+<nav id="nav" aria-label="Sections"></nav>
+<header>
+  <div>
+    <h1 id="name">Your <b>Name</b></h1>
+    <p class="role" id="role"></p>
+    <div id="bio"></div>
+  </div>
+  <div class="photo" id="photo"></div>
+</header>
+<main id="main"></main>
+<footer>
+  <div class="bottom"><span id="foot"></span><div class="links" id="links"></div><span class="host">Hosted by GitHub Pages</span></div>
+</footer>
+</div>
+
+<script>
+/* ===== EDIT ONLY THIS PART ===== */
+const ME = {
+  first: "Chirayu",
+  last: "Kandpal",
+  role: "B.Tech Computer Science and Engineering · Birla Institute of Applied Sciences",
+  bio: [
+    "Computer Science undergraduate and aspiring researcher driven by curiosity at the intersection of mathematics, computing, and emerging technology.",
+    "Actively involved in challenging, hands-on projects, with a strong focus on mastering diverse programming paradigms to design robust, high-performance systems."
+  ],
+  photo: "me.jpg",     // put your photo in the same folder and write "me.jpg"
+  email: "chirayu@birlainstitute.co.in",
+  github: "https://github.com/chirayukandpal",    // "https://github.com/chirayukandpal"
+  linkedin: "https://in.linkedin.com/in/chirayu-kandpal-841b5032b",  // "https://in.linkedin.com/in/chirayu-kandpal-841b5032b"
+  x: "https://x.com/ChirayuKandpal",         // "https://x.com/ChirayuKandpal"
+  //resume: ""     // "resume.pdf"
+};
+
+// Newest first. A section with an empty list stays hidden.
+const NEWS = [
+  {date:"Dec 2026", text:"Started my portfolio website."},
+  {date:"2026", text:"Joined B.Tech in Computer Science and Engineering."}
+];
+const PROJECTS = [
+  {title:"Personal portfolio", meta:"HTML, CSS, JavaScript", text:"This website, designed so I can add new work in a few lines.", image:"", link:""},
+  {title:"Sentinel- Early warning system", meta:"Deployed · JavaScript · HTML· Weather API ·  ", text:"An Early Warning Hyper-local Nowcasting using Real-time Climatic data (At. Pressure, Humidity Index etc.), for extreme weather situations", image:"", link:"https://github.com/chirayukandpal/sentinel-early-warning"}
+  {title:"Pirul2Product", meta:"HTML, CSS, JavaScript, Teachable ML, CVML", text:"A CV/ML-enabled Project, for reducing Wildfires & supporting Himalyan Rural Community", image:"", link:"https://github.com/chirayukandpal/Pirul2Product"}
+];
+// Replace these with your own. Add a skill when you can use it, and keep "Learning" for what you are studying now.
+const SKILLS = [
+  {group:"Languages", items:["C/C++", "Python"]},
+  //{group:"Web", items:["HTML", "CSS", "JavaScript"]},
+  {group:"Tools", items:["Git", "GitHub", "VS Code", "Linux"]},
+  {group:"Learning", items:["Data Science", "Lean 4", "Machine Learning"]}
+];
+const EXPERIENCE = [];    // {title:"", meta:"Company · May–Jul 2028", text:"", image:"", link:""}
+const PUBLICATIONS = [];  // {title:"", meta:"Authors · Venue, year", text:"", image:"", link:""}
+const ACHIEVEMENTS = [];  // {date:"2027", text:""}
+const EDUCATION = [
+  {date:"2026 – Present", text:"B.Tech in Computer Science and Engineering,"}
+];
+/* ===== END OF EDIT PART ===== */
+
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+const link = (text, href) => { const a = el("a", text); a.href = href; return a; };
+const full = ME.first + " " + ME.last;
+
+$("name").replaceChildren(ME.first + " ", el("b", ME.last));
+if (full !== "Your Name") document.title = full;
+$("role").textContent = ME.role;
+ME.bio.forEach(t => $("bio").append(el("p", t)));
+
+const picture = (box, src, alt, fallback) => {
+  if (!src) { box.textContent = fallback; return; }
+  const img = el("img"); img.src = src; img.alt = alt; box.append(img);
+};
+picture($("photo"), ME.photo, full, (ME.first[0] || "") + (ME.last[0] || ""));
+
+const ICONS = [
+  ["Email", ME.email && "mailto:" + ME.email, '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'],
+  ["LinkedIn", ME.linkedin, '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>'],
+  ["GitHub", ME.github, '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>'],
+  ["X", ME.x, '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>']
+];
+for (const [name, href, art] of ICONS) {
+  const a = el(href ? "a" : "span", "", "icon" + (href ? "" : " off"));
+  if (href) { a.href = href; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", name); a.title = name === "Email" ? ME.email : name; }
+  else { a.title = "Add your " + name + " link"; a.setAttribute("aria-label", name + " (not added yet)"); }
+  a.innerHTML = art;
+  $("links").append(a);
+}
+
+const card = p => {
+  const a = el("article", "", "item"), t = el("div", "", "thumb"), body = el("div");
+  picture(t, p.image, "", p.title[0]);
+  body.append(el("h3", p.title), el("p", p.meta, "meta"), el("p", p.text));
+  if (p.link) body.append(link("View", p.link));
+  a.append(t, body); return a;
+};
+const skill = s => {
+  const d = el("div", "", "row"), chips = el("div", "", "chips");
+  s.items.forEach(i => chips.append(el("span", i, "chip")));
+  d.append(el("span", s.group, "lab"), chips); return d;
+};
+const row = r => { const d = el("div", "", "row"); d.append(el("time", r.date), el("span", r.text)); return d; };
+
+for (const [id, label, list, draw] of [
+  ["news","News",NEWS,row], ["projects","Projects",PROJECTS,card], ["skills","Skills",SKILLS,skill], ["experience","Experience",EXPERIENCE,card],
+  ["publications","Publications",PUBLICATIONS,card], ["achievements","Achievements",ACHIEVEMENTS,row], ["education","Education",EDUCATION,row]
+]) {
+  if (!list.length) continue;
+  const s = el("section"); s.id = id;
+  s.append(el("h2", label), ...list.map(draw));
+  $("main").append(s);
+  $("nav").append(link(label, "#" + id));
+}
+if (ME.resume) $("nav").append(link("Resume", ME.resume));
+
+const toggle = el("button", "Light / dark"); toggle.type = "button";
+toggle.onclick = () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+};
+$("nav").append(toggle);
+try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+
+$("foot").textContent = "© " + new Date().getFullYear() + " " + full;
+</script>
+</body>
+</html>
